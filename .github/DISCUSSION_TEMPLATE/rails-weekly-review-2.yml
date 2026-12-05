@@ -1,12 +1,10 @@
-name: "Rails Weekly Review & Gap Analysis"
-description: "Periodic review of This Week in Rails to identify applicable upgrades, fixes, and edge features."
 title: "[Rails Weekly] Review: YYYY-MM-DD"
 labels: ["dependencies", "rails-upgrade", "maintenance"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this template to review recent editions of [This Week in Rails](https://world.hey.com/this.week.in.rails) and evaluate how upstream changes impact our codebase.
+        Use this template to review recent editions of [This Week in Rails](https://hey.com) and evaluate how upstream changes impact our codebase.
 
   - type: input
     id: edition-details
@@ -63,6 +61,16 @@ body:
       description: "Anything deprecated in Edge that we currently use in our codebase."
       placeholder: "e.g., unscoped(...) deprecation — grep codebase to check usage."
 
+  - type: textarea
+    id: environment-and-workarounds
+    attributes:
+      label: "🔧 Environment, Dependencies & Workaround Cleanup"
+      description: "Note minimum Ruby/system version bumps, guide updates to share, or app monkey-patches that Edge now fixes."
+      placeholder: |
+        - Minimum Ruby/Tooling impact: e.g., Requires Ruby 3.4+ / Bun 1.4.5
+        - Monkey-patch to remove later: e.g., config/initializers/sqlite_patch.rb
+        - Guides to share with team: e.g., Updated Securing Rails guide
+
   - type: checkboxes
     id: next-steps
     attributes:
@@ -70,4 +78,5 @@ body:
       options:
         - label: "Created issues/PRs for immediate security patches or quick wins"
         - label: "Added Edge notes/TODOs to our Rails Upgrade tracking doc"
+        - label: "Shared updated Rails Guides with the team"
         - label: "No action needed for this edition"
