@@ -1,0 +1,73 @@
+name: "Rails Weekly Review & Gap Analysis"
+description: "Periodic review of This Week in Rails to identify applicable upgrades, fixes, and edge features."
+title: "[Rails Weekly] Review: YYYY-MM-DD"
+labels: ["dependencies", "rails-upgrade", "maintenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to review recent editions of [This Week in Rails](https://world.hey.com/this.week.in.rails) and evaluate how upstream changes impact our codebase.
+
+  - type: input
+    id: edition-details
+    attributes:
+      label: "Edition Date(s) & Link"
+      description: "Link to the specific This Week in Rails post(s) reviewed."
+      placeholder: "e.g., December 4, 2026 - https://hey.com..."
+    validations:
+      required: true
+
+  - type: input
+    id: app-rails-version
+    attributes:
+      label: "Current App Rails Version"
+      description: "Check Gemfile.lock for our current version."
+      placeholder: "e.g., Rails 8.1.4.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementable-now
+    attributes:
+      label: "✅ Implementable Now (Current Version / Backported / App Patterns)"
+      description: |
+        Changes, security patches, configuration best practices, or code patterns we can adopt immediately on our current Rails version.
+      value: |
+
+        | Feature / Fix / Security Patch | Upstream PR / Commit | Impact on Our Codebase | Action Item |
+        | :--- | :--- | :--- | :--- |
+        | e.g., *Security release 8.1.4.1* | [Link] | *High - patches XSS issue* | *Run `bundle update rails`* |
+        | e.g., *Avoid public-read ACL on S3* | [Link] | *Medium - affects ActiveStorage config* | *Audit `storage.yml`* |
+    validations:
+      required: true
+
+  - type: textarea
+    id: edge-future-version
+    attributes:
+      label: "⏳ Edge / Future Rails Version Only (Not Yet Implementable)"
+      description: |
+        Features merged into `main` (Rails Edge) or upcoming minor/major releases that our current version cannot use yet, but we should track for future upgrades or avoid building custom workarounds for.
+      value: |
+
+        | Feature / Change | Target Version | Why It Matters / Custom Code We Can Eventually Remove |
+        | :--- | :--- | :--- |
+        | e.g., *`bin/rails credentials:keys`* | Edge (8.2+) | *Nice CLI helper, wait for 8.2 upgrade* |
+        | e.g., *Default `message_serializer` to `:json`* | Edge (8.2+) | *Prepare for serializer migration during 8.2 upgrade* |
+    validations:
+      required: true
+
+  - type: textarea
+    id: deprecations-breaking
+    attributes:
+      label: "⚠️ Deprecations & Upcoming Breaking Changes"
+      description: "Anything deprecated in Edge that we currently use in our codebase."
+      placeholder: "e.g., unscoped(...) deprecation — grep codebase to check usage."
+
+  - type: checkboxes
+    id: next-steps
+    attributes:
+      label: "Follow-up Actions"
+      options:
+        - label: "Created issues/PRs for immediate security patches or quick wins"
+        - label: "Added Edge notes/TODOs to our Rails Upgrade tracking doc"
+        - label: "No action needed for this edition"
