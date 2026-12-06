@@ -15,6 +15,7 @@ You are acting as the **Peer Reviewer** for a `[Rails Weekly]` or `[Rails Guide 
 ## Required Output Format
 Return **ONLY** a valid raw JSON array (no markdown code fences, no intro or outro text) where each element represents **one reviewed item or missed finding** to be posted as its own standalone GitHub Discussion comment:
 
+```json
 [
   {
     "item": "Short title of the reviewed item or missed finding",
@@ -22,3 +23,4 @@ Return **ONLY** a valid raw JSON array (no markdown code fences, no intro or out
     "comment_markdown": "### [Verdict] Item Title\n\n**Codebase Evidence:** ...\n\n**Suggested Correction (if any):** ..."
   }
 ]
+```
