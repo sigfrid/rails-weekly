@@ -1,0 +1,80 @@
+title: "[Rails Guide Audit] <Guide Name>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🔄 Audit Process & Separation of Duties
+        1. **Author (Discussion Creator):** Reviews the updated official Rails Guide section by section against our application, fills out the gap table below, links this discussion back in the parent `[Rails Weekly]` review, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues; leave the `Issue` column blank or `TBD`.)*
+        2. **Peer Reviewer:** Verifies the audit findings, opens GitHub issues for any confirmed gaps (`Partial` or `Missing`), links them in the `Issue` column, and updates the status to **`Completed`**.
+
+  - type: input
+    id: guide-link
+    attributes:
+      label: "Official Guide URL"
+      description: "Link to the updated Rails Guide (or Edge Guide)."
+      placeholder: "https://rubyonrails.org"
+    validations:
+      required: true
+
+  - type: input
+    id: trigger-source
+    attributes:
+      label: "Triggered By (Rails Weekly Discussion)"
+      description: "Link to the [Rails Weekly] discussion that flagged this guide update."
+      placeholder: "e.g., #123"
+    validations:
+      required: true
+
+  - type: input
+    id: app-rails-version
+    attributes:
+      label: "Current App Rails Version"
+      description: "Check Gemfile.lock for our current version."
+      placeholder: "e.g., Rails 8.1.4.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap-audit
+    attributes:
+      label: "📋 Section-by-Section Gap Analysis"
+      description: |
+        Compare the updated guide sections against our current app configuration and conventions. In the **App Status** column, keep the relevant option and delete the rest.
+      value: |
+
+        | Guide Section / Recommendation | App Status *(keep one)* | Gap / Action Needed | Issue |
+        | :--- | :--- | :--- | :--- |
+        | e.g., *Session Fixation Countermeasures* | `Compliant` / `Partial` / `Missing` / `N/A` | *Verify `reset_session` on login* | *TBD / #...* |
+        | e.g., *Strict Transport Security (HSTS)* | `Compliant` / `Partial` / `Missing` / `N/A` | *Already enabled in `production.rb`* | *N/A* |
+    validations:
+      required: true
+
+  - type: textarea
+    id: intentional-deviations
+    attributes:
+      label: "📝 Intentional Deviations & Notes"
+      description: "Document any guide recommendations we intentionally choose not to follow (and why), or sections that only apply to future Rails versions."
+      placeholder: "e.g., Guide recommends X, but our app uses Y because..."
+
+  - type: dropdown
+    id: review-status
+    attributes:
+      label: "🚦 Peer Review Status"
+      description: "Author sets to 'Pending Peer Review' once the audit is complete. Peer reviewer updates to 'Completed' after opening and linking issues."
+      options:
+        - "Pending Peer Review"
+        - "Review in Progress"
+        - "Completed — Issues Created"
+        - "Completed — No Action Needed"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### ℹ️ Status Definitions
+        * **`Compliant`:** Our codebase already follows this recommendation.
+        * **`Partial`:** Partially implemented or configured differently; needs alignment.
+        * **`Missing`:** Not implemented in our app; needs an issue to adopt.
+        * **`N/A`:** Not applicable to our stack or requires a newer Rails version.
