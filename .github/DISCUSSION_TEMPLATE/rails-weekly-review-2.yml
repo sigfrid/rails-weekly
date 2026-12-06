@@ -4,8 +4,8 @@ body:
     attributes:
       value: |
         ### 🔄 Review Process & Separation of Duties
-        1. **Author (Discussion Creator):** Reviews the latest issue(s) of [This Week in Rails](https://hey.com) and fills out the gap analysis below. If any official Rails Guides were updated, the author creates a separate assessment discussion for each guide using the **[Rails Guide Audit template](../../discussions/new?category=rails-guide-audit)**, links them below, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues.)*
-        2. **Peer Reviewer:** Verifies the gap analysis (including any linked Rails Guide audit discussions), opens all required implementation issues, links them in the discussions, and updates the status to **`Completed`**.
+        1. **Author (Discussion Creator):** Reviews the latest issue of [This Week in Rails](https://world.hey.com/this.week.in.rails) and fills out the gap analysis below. If any official Rails Guides were updated, the author creates a separate assessment discussion for each guide using the **[Rails Guide Audit template](../../discussions/new?category=rails-guide-audit)**, links them below, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues; leave the `Issue` column blank or `TBD`.)*
+        2. **Peer Reviewer:** Verifies the gap analysis (including any linked Rails Guide audit discussions), opens all required implementation issues, adds the issue links in the `Issue` column of each table, and updates the status to **`Completed`**.
 
   - type: input
     id: edition-link
@@ -33,10 +33,10 @@ body:
         Changes we can adopt immediately on our current Rails version. In the **Category** column, keep the relevant option and delete the rest.
       value: |
 
-        | Category *(keep one)* | Change / Item | Impact on Our Codebase | Proposed Action & Linked Issue |
-        | :--- | :--- | :--- | :--- |
-        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Rails 8.1.4.1 patch release* | *High - patches XSS issue* | *Run `bundle update rails` (#...)* |
-        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Avoid public-read ACL on S3* | *Medium - affects ActiveStorage* | *Audit `storage.yml` (#...)* |
+        | Category *(keep one)* | Change / Item | Impact on Our Codebase | Proposed Action | Issue |
+        | :--- | :--- | :--- | :--- | :--- |
+        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Rails 8.1.4.1 patch release* | *High - patches XSS issue* | *Run `bundle update rails`* | *TBD / #...* |
+        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Avoid public-read ACL on S3* | *Medium - affects ActiveStorage* | *Audit `storage.yml`* | *TBD / #...* |
     validations:
       required: true
 
@@ -48,10 +48,10 @@ body:
         Features merged into `main` (Rails Edge) or upcoming minor/major releases that our current version cannot use yet, but we should track for future upgrades or avoid building custom workarounds for.
       value: |
 
-        | Feature / Change | Target Version | Why It Matters / Custom Code We Can Eventually Remove |
-        | :--- | :--- | :--- |
-        | e.g., *`bin/rails credentials:keys`* | Edge (8.2+) | *Nice CLI helper, wait for 8.2 upgrade* |
-        | e.g., *Default `message_serializer` to `:json`* | Edge (8.2+) | *Prepare for serializer migration during 8.2 upgrade* |
+        | Feature / Change | Target Version | Why It Matters / Custom Code We Can Eventually Remove | Issue |
+        | :--- | :--- | :--- | :--- |
+        | e.g., *`bin/rails credentials:keys`* | Edge (8.2+) | *Nice CLI helper, wait for 8.2 upgrade* | *N/A / #...* |
+        | e.g., *Default `message_serializer` to `:json`* | Edge (8.2+) | *Prepare for serializer migration during 8.2 upgrade* | *TBD / #...* |
     validations:
       required: true
 
@@ -63,9 +63,9 @@ body:
         Changes deprecated or removed in Edge. In the **Codebase Status** column, keep the relevant option and delete the rest.
       value: |
 
-        | Deprecated / Changed Behavior | Target Version | Codebase Status *(keep one)* | Migration / Action Plan |
-        | :--- | :--- | :--- | :--- |
-        | e.g., *`unscoped(...)` behavior change* | Edge (8.2+) | `Used` / `Not Used` / `Needs Grep` | *Replace 3 occurrences in `app/models/` (#...)* |
+        | Deprecated / Changed Behavior | Target Version | Codebase Status *(keep one)* | Migration / Action Plan | Issue |
+        | :--- | :--- | :--- | :--- | :--- |
+        | e.g., *`unscoped(...)` behavior change* | Edge (8.2+) | `Used` / `Not Used` / `Needs Grep` | *Replace 3 occurrences in `app/models/`* | *TBD / #...* |
 
   - type: textarea
     id: environment-and-workarounds
@@ -75,10 +75,10 @@ body:
         Track minimum Ruby/system version bumps or app monkey-patches resolved upstream. In the **Type** column, keep the relevant option and delete the rest.
       value: |
 
-        | Type *(keep one)* | Requirement / Upstream Fix | Affected App File or Setup | Action / Upgrade Note |
-        | :--- | :--- | :--- | :--- |
-        | `Runtime` / `System Dep` / `Workaround` | e.g., *Requires Ruby 3.4+* | *`.ruby-version`, Dockerfile, CI* | *Schedule Ruby upgrade before Rails 8.2* |
-        | `Runtime` / `System Dep` / `Workaround` | e.g., *Upstream SQLite concurrency fix* | *`config/initializers/sqlite_patch.rb`* | *Delete monkey-patch once upgraded* |
+        | Type *(keep one)* | Requirement / Upstream Fix | Affected App File or Setup | Action / Upgrade Note | Issue |
+        | :--- | :--- | :--- | :--- | :--- |
+        | `Runtime` / `System Dep` / `Workaround` | e.g., *Requires Ruby 3.4+* | *`.ruby-version`, Dockerfile, CI* | *Schedule Ruby upgrade before Rails 8.2* | *TBD / #...* |
+        | `Runtime` / `System Dep` / `Workaround` | e.g., *Upstream SQLite concurrency fix* | *`config/initializers/sqlite_patch.rb`* | *Delete monkey-patch once upgraded* | *N/A / #...* |
 
   - type: textarea
     id: guides-to-assess
@@ -94,7 +94,7 @@ body:
     id: review-status
     attributes:
       label: "🚦 Peer Review Status"
-      description: "Author sets to 'Pending Peer Review' once analysis (and any Guide Audit discussions) are complete. Peer reviewer updates to 'Completed' after opening issues."
+      description: "Author sets to 'Pending Peer Review' once analysis (and any Guide Audit discussions) are complete. Peer reviewer updates to 'Completed' after opening and linking issues."
       options:
         - "Pending Peer Review"
         - "Review in Progress"
