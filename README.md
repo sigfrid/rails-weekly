@@ -58,7 +58,7 @@ We run a structured, three-stage review process to evaluate every edition of [**
 
 
 
-*Create COPILOT_GITHUB_TOKEN (Fine-Grained PAT)*
+**Create COPILOT_GITHUB_TOKEN (Fine-Grained PAT)**
 
 Follow these exact steps on GitHub (note that classic ghp_ tokens are not supported by Copilot CLI):
 1. Go to GitHub Fine-grained Personal Access Tokens (or Profile → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token).
