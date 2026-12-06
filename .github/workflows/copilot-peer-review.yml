@@ -29,25 +29,16 @@ jobs:
           DISCUSSION_TITLE: \${{ github.event.discussion.title }}
           DISCUSSION_BODY: \${{ github.event.discussion.body }}
         run: |
-          PROMPT="You are acting as the Peer Reviewer defined in .github/copilot-instructions.md.
-          Review the following GitHub Discussion against our repository codebase (Gemfile.lock, config/, app/, lib/).
-          Verify every row/item across all tables, check for missed items, and verify codebase statuses.
-          Remember: NEVER open issues or propose architectural deviations.
+          INSTRUCTIONS=\$(cat .github/prompts/rails-weekly-peer-review.md)
 
-          CRITICAL OUTPUT FORMAT:
-          Return ONLY a valid raw JSON array (no markdown fences, no extra text) where each element represents ONE reviewed item or missed finding to be posted as its own standalone GitHub Discussion comment.
-          Format:
-          [
-            {
-              \"item\": \"Short title of the reviewed item or missed finding\",
-              \"verdict\": \"Verified | Needs Correction | Missed Item\",
-              \"comment_markdown\": \"Full markdown comment for this specific item (include the item name as a heading, verdict badge, codebase evidence, and suggested table fix if needed).\"
-            }
-          ]
+          PROMPT="\$INSTRUCTIONS
 
-          Title: \$DISCUSSION_TITLE
+          ---
+          ## Discussion to Review
 
-          Body:
+          **Title:** \$DISCUSSION_TITLE
+
+          **Body:**
           \$DISCUSSION_BODY"
 
           copilot -p "\$PROMPT" --silent > raw_output.txt
