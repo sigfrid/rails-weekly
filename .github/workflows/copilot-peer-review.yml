@@ -26,7 +26,10 @@ jobs:
         id: copilot
         env:
           COPILOT_GITHUB_TOKEN: \${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          DISCUSSION_NUMBER: \${{ github.event.discussion.number }}
           DISCUSSION_TITLE: \${{ github.event.discussion.title }}
+          DISCUSSION_URL: \${{ github.event.discussion.html_url }}
         run: |
           INSTRUCTIONS=\$(cat .github/prompts/rails-weekly-peer-review.md)
 
@@ -34,8 +37,9 @@ jobs:
 
           ---
           ## Discussion to Review
-
-          **Title:** \$DISCUSSION_TITLE
+          - **Number:** #\$DISCUSSION_NUMBER
+          - **Title:** \$DISCUSSION_TITLE
+          - **URL:** \$DISCUSSION_URL
 
           copilot -p "\$PROMPT" --silent > raw_output.txt
 
