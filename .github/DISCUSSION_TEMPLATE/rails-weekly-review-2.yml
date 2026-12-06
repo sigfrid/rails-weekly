@@ -4,8 +4,8 @@ body:
     attributes:
       value: |
         ### 🔄 Review Process & Separation of Duties
-        1. **Author (Discussion Creator):** Reviews the latest issue(s) of [This Week in Rails](https://hey.com), fills out the gap analysis below, and sets the status to **`Pending Peer Review`**. *(Do not open issues yet.)*
-        2. **Peer Reviewer:** Verifies the gap analysis, opens all required implementation issues and Rails Guide audit issues, links them in this discussion, and updates the status to **`Completed`**.
+        1. **Author (Discussion Creator):** Reviews the latest issue(s) of [This Week in Rails](https://hey.com) and fills out the gap analysis below. If any official Rails Guides were updated, the author creates a separate assessment discussion for each guide using the **[Rails Guide Audit template](../../discussions/new?category=rails-guide-audit)**, links them below, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues.)*
+        2. **Peer Reviewer:** Verifies the gap analysis (including any linked Rails Guide audit discussions), opens all required implementation issues, links them in the discussions, and updates the status to **`Completed`**.
 
   - type: input
     id: edition-link
@@ -35,8 +35,8 @@ body:
 
         | Category *(keep one)* | Change / Item | Impact on Our Codebase | Proposed Action & Linked Issue |
         | :--- | :--- | :--- | :--- |
-        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Rails 8.1.4.1 patch release* | *High - patches XSS issue* | *Run `bundle update rails` (Issue #...)* |
-        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Avoid public-read ACL on S3* | *Medium - affects ActiveStorage* | *Audit `storage.yml` (Issue #...)* |
+        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Rails 8.1.4.1 patch release* | *High - patches XSS issue* | *Run `bundle update rails` (#...)* |
+        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Avoid public-read ACL on S3* | *Medium - affects ActiveStorage* | *Audit `storage.yml` (#...)* |
     validations:
       required: true
 
@@ -65,7 +65,7 @@ body:
 
         | Deprecated / Changed Behavior | Target Version | Codebase Status *(keep one)* | Migration / Action Plan |
         | :--- | :--- | :--- | :--- |
-        | e.g., *`unscoped(...)` behavior change* | Edge (8.2+) | `Used` / `Not Used` / `Needs Grep` | *Replace 3 occurrences in `app/models/` (Issue #...)* |
+        | e.g., *`unscoped(...)` behavior change* | Edge (8.2+) | `Used` / `Not Used` / `Needs Grep` | *Replace 3 occurrences in `app/models/` (#...)* |
 
   - type: textarea
     id: environment-and-workarounds
@@ -85,16 +85,16 @@ body:
     attributes:
       label: "📖 Official Rails Guides Updated (Needs App Assessment)"
       description: |
-        List each official Rails Guide updated in this edition. **During peer review, the reviewer creates a separate assessment issue for each listed guide using the [Rails Guide Audit template](../../issues/new?template=rails-guide-audit.yml)** and links it below.
+        List each official Rails Guide updated in this edition. **The author creates a separate assessment discussion for each listed guide using the [Rails Guide Audit template](../../discussions/new?category=rails-guide-audit)** and links it below.
       placeholder: |
-        - [ ] Securing Rails Applications — Assessment: #<issue_number>
-        - [ ] Configuring Rails Applications — Assessment: #<issue_number>
+        - [ ] Securing Rails Applications — Assessment Discussion: #<discussion_number>
+        - [ ] Configuring Rails Applications — Assessment Discussion: #<discussion_number>
 
   - type: dropdown
     id: review-status
     attributes:
       label: "🚦 Peer Review Status"
-      description: "Author sets to 'Pending Peer Review'. Peer reviewer updates status as they review and open issues."
+      description: "Author sets to 'Pending Peer Review' once analysis (and any Guide Audit discussions) are complete. Peer reviewer updates to 'Completed' after opening issues."
       options:
         - "Pending Peer Review"
         - "Review in Progress"
