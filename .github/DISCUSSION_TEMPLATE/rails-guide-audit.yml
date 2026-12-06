@@ -5,7 +5,7 @@ body:
       value: |
         ### 🔄 Audit Process & Separation of Duties
         1. **Author (Discussion Creator):** Reviews the updated official Rails Guide section by section against our application, fills out the gap table below, links this discussion back in the parent `[Rails Weekly]` review, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues; leave the `Issue` column blank or `TBD`.)*
-        2. **Peer Reviewer:** Verifies the audit findings, opens GitHub issues for any confirmed gaps (`Partial` or `Missing`), links them in the `Issue` column, and updates the status to **`Completed`**.
+        2. **Peer Reviewer:** Verifies the audit findings, opens GitHub issues for confirmed gaps (`Partial` or `Missing`), records `#<issue_number>` (or `Won't Implement` with a brief reason) in the `Issue` column, and updates the status to **`Completed`**.
 
   - type: input
     id: guide-link
@@ -44,17 +44,10 @@ body:
 
         | Guide Section / Recommendation | App Status *(keep one)* | Gap / Action Needed | Issue |
         | :--- | :--- | :--- | :--- |
-        | e.g., *Session Fixation Countermeasures* | `Compliant` / `Partial` / `Missing` / `N/A` | *Verify `reset_session` on login* | *TBD / #...* |
+        | e.g., *Session Fixation Countermeasures* | `Compliant` / `Partial` / `Missing` / `N/A` | *Verify `reset_session` on login* | *TBD / #... / Won't Implement* |
         | e.g., *Strict Transport Security (HSTS)* | `Compliant` / `Partial` / `Missing` / `N/A` | *Already enabled in `production.rb`* | *N/A* |
     validations:
       required: true
-
-  - type: textarea
-    id: intentional-deviations
-    attributes:
-      label: "📝 Intentional Deviations & Notes"
-      description: "Document any guide recommendations we intentionally choose not to follow (and why), or sections that only apply to future Rails versions."
-      placeholder: "e.g., Guide recommends X, but our app uses Y because..."
 
   - type: dropdown
     id: review-status
@@ -76,5 +69,5 @@ body:
         ### ℹ️ Status Definitions
         * **`Compliant`:** Our codebase already follows this recommendation.
         * **`Partial`:** Partially implemented or configured differently; needs alignment.
-        * **`Missing`:** Not implemented in our app; needs an issue to adopt.
+        * **`Missing`:** Not implemented in our app; needs alignment.
         * **`N/A`:** Not applicable to our stack or requires a newer Rails version.
