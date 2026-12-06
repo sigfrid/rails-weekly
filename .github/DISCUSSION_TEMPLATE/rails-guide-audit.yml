@@ -5,7 +5,8 @@ body:
       value: |
         ### 🔄 Audit Process & Separation of Duties
         1. **Author (Discussion Creator):** Reviews the updated official Rails Guide section by section against our application, fills out the gap table below, links this discussion back in the parent `[Rails Weekly]` review, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues; leave the `Issue` column blank or `TBD`.)*
-        2. **Peer Reviewer:** Verifies the audit findings, opens GitHub issues for confirmed gaps (`Partial` or `Missing`), records `#<issue_number>` (or `Won't Implement` with a brief reason) in the `Issue` column, and updates the status to **`Completed`**.
+        2. **Peer Reviewer:** Verifies the audit findings, adds review comments directly in this discussion, and updates the status to **`Pending Final Review`**. *(Peer reviewers do not open GitHub issues.)*
+        3. **Final Reviewer:** Reviews the audit and peer comments, opens GitHub issues for confirmed gaps (`Partial` or `Missing`), records `#<issue_number>` (or `Won't Implement` with a brief reason) in the `Issue` column, and updates the status to **`Completed`**.
 
   - type: input
     id: guide-link
@@ -52,11 +53,13 @@ body:
   - type: dropdown
     id: review-status
     attributes:
-      label: "🚦 Peer Review Status"
-      description: "Author sets to 'Pending Peer Review' once the audit is complete. Peer reviewer updates to 'Completed' after opening and linking issues."
+      label: "🚦 Review Status"
+      description: "Author sets 'Pending Peer Review' → Peer Reviewer sets 'Pending Final Review' → Final Reviewer sets 'Completed'."
       options:
         - "Pending Peer Review"
-        - "Review in Progress"
+        - "Peer Review in Progress"
+        - "Pending Final Review"
+        - "Final Review in Progress"
         - "Completed — Issues Created"
         - "Completed — No Action Needed"
     validations:
