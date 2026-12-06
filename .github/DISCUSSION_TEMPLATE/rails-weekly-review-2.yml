@@ -40,7 +40,7 @@ body:
     validations:
       required: true
 
-  - type: textarea
+- type: textarea
     id: edge-future-version
     attributes:
       label: "⏳ Edge / Future Rails Version Only (Not Yet Implementable)"
@@ -48,10 +48,10 @@ body:
         Features merged into `main` (Rails Edge) or upcoming minor/major releases that our current version cannot use yet, but we should track for future upgrades or avoid building custom workarounds for.
       value: |
 
-        | Feature / Change | Target Version | Why It Matters / Custom Code We Can Eventually Remove | Issue |
-        | :--- | :--- | :--- | :--- |
-        | e.g., *`bin/rails credentials:keys`* | Edge (8.2+) | *Nice CLI helper, wait for 8.2 upgrade* | *N/A / #...* |
-        | e.g., *Default `message_serializer` to `:json`* | Edge (8.2+) | *Prepare for serializer migration during 8.2 upgrade* | *TBD / #...* |
+        | Feature / Change | Target Version | Why It Matters / Custom Code We Can Eventually Remove |
+        | :--- | :--- | :--- |
+        | e.g., *`bin/rails credentials:keys`* | Edge (8.2+) | *Nice CLI helper, wait for 8.2 upgrade* |
+        | e.g., *Default `message_serializer` to `:json`* | Edge (8.2+) | *Prepare for serializer migration during 8.2 upgrade* |
     validations:
       required: true
 
