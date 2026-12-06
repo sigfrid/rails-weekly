@@ -41,8 +41,6 @@ jobs:
           - **Title:** $DISCUSSION_TITLE
           - **URL:** $DISCUSSION_URL
 
-          Fetch the full discussion body using \`gh api graphql\` for discussion #\$DISCUSSION_NUMBER in this repository, then perform the peer review."
-
           copilot -p "\$PROMPT" --silent > raw_output.txt
 
           # Strip accidental markdown code fences if present and validate JSON
