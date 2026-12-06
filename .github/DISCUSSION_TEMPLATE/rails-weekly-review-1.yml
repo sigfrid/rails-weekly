@@ -1,5 +1,5 @@
 
-title: "Rails Weekly Review & Application Gap Analysis"
+title: "[Rails Weekly] Review & Gap Analysis: YYYY-MM-DD"
 body:
   - type: markdown
     attributes:
@@ -7,15 +7,6 @@ body:
         Review the latest [This Week in Rails](https://world.hey.com/this.week.in.rails) newsletter and assess its relevance to our application.
 
         The goal is to identify opportunities, compare Rails improvements against our actual codebase, and determine whether they can be implemented with our current Rails version or require a future upgrade.
-
-  - type: input
-    id: review_date
-    attributes:
-      label: "Review period"
-      description: "Date of the newsletter edition."
-      placeholder: "YYYY-MM-DD"
-    validations:
-      required: true
 
   - type: input
     id: newsletter_url
