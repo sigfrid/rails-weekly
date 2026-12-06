@@ -1,17 +1,18 @@
-title: "[Rails Weekly] Review: YYYY-MM-DD"
-labels: ["dependencies", "rails-upgrade", "maintenance"]
+title: "[Rails Weekly] Edition YYYY-MM-DD"
 body:
   - type: markdown
     attributes:
       value: |
-        Use this template to review recent editions of [This Week in Rails](https://hey.com) and evaluate how upstream changes impact our codebase.
+        ### 🔄 Review Process & Separation of Duties
+        1. **Author (Discussion Creator):** Reviews the latest issue(s) of [This Week in Rails](https://hey.com), fills out the gap analysis below, and sets the status to **`Pending Peer Review`**. *(Do not open issues yet.)*
+        2. **Peer Reviewer:** Verifies the gap analysis, opens all required implementation issues and Rails Guide audit issues, links them in this discussion, and updates the status to **`Completed`**.
 
   - type: input
-    id: edition-details
+    id: edition-link
     attributes:
-      label: "Edition Date(s) & Link"
-      description: "Link to the specific This Week in Rails post(s) reviewed."
-      placeholder: "e.g., December 4, 2026 - https://hey.com..."
+      label: "Edition Link"
+      description: "URL to the specific This Week in Rails post reviewed."
+      placeholder: "https://hey.com..."
     validations:
       required: true
 
@@ -29,13 +30,13 @@ body:
     attributes:
       label: "✅ Implementable Now (Current Version / Backported / App Patterns)"
       description: |
-        Changes, security patches, configuration best practices, or code patterns we can adopt immediately on our current Rails version.
+        Changes we can adopt immediately on our current Rails version. In the **Category** column, keep the relevant option and delete the rest.
       value: |
 
-        | Feature / Fix / Security Patch | Upstream PR / Commit | Impact on Our Codebase | Action Item |
+        | Category *(keep one)* | Change / Item | Impact on Our Codebase | Proposed Action & Linked Issue |
         | :--- | :--- | :--- | :--- |
-        | e.g., *Security release 8.1.4.1* | [Link] | *High - patches XSS issue* | *Run `bundle update rails`* |
-        | e.g., *Avoid public-read ACL on S3* | [Link] | *Medium - affects ActiveStorage config* | *Audit `storage.yml`* |
+        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Rails 8.1.4.1 patch release* | *High - patches XSS issue* | *Run `bundle update rails` (Issue #...)* |
+        | `Security` / `Bugfix` / `Config` / `Pattern` / `Other` | e.g., *Avoid public-read ACL on S3* | *Medium - affects ActiveStorage* | *Audit `storage.yml` (Issue #...)* |
     validations:
       required: true
 
@@ -58,25 +59,57 @@ body:
     id: deprecations-breaking
     attributes:
       label: "⚠️ Deprecations & Upcoming Breaking Changes"
-      description: "Anything deprecated in Edge that we currently use in our codebase."
-      placeholder: "e.g., unscoped(...) deprecation — grep codebase to check usage."
+      description: |
+        Changes deprecated or removed in Edge. In the **Codebase Status** column, keep the relevant option and delete the rest.
+      value: |
+
+        | Deprecated / Changed Behavior | Target Version | Codebase Status *(keep one)* | Migration / Action Plan |
+        | :--- | :--- | :--- | :--- |
+        | e.g., *`unscoped(...)` behavior change* | Edge (8.2+) | `Used` / `Not Used` / `Needs Grep` | *Replace 3 occurrences in `app/models/` (Issue #...)* |
 
   - type: textarea
     id: environment-and-workarounds
     attributes:
       label: "🔧 Environment, Dependencies & Workaround Cleanup"
-      description: "Note minimum Ruby/system version bumps, guide updates to share, or app monkey-patches that Edge now fixes."
-      placeholder: |
-        - Minimum Ruby/Tooling impact: e.g., Requires Ruby 3.4+ / Bun 1.4.5
-        - Monkey-patch to remove later: e.g., config/initializers/sqlite_patch.rb
-        - Guides to share with team: e.g., Updated Securing Rails guide
+      description: |
+        Track minimum Ruby/system version bumps or app monkey-patches resolved upstream. In the **Type** column, keep the relevant option and delete the rest.
+      value: |
 
-  - type: checkboxes
-    id: next-steps
+        | Type *(keep one)* | Requirement / Upstream Fix | Affected App File or Setup | Action / Upgrade Note |
+        | :--- | :--- | :--- | :--- |
+        | `Runtime` / `System Dep` / `Workaround` | e.g., *Requires Ruby 3.4+* | *`.ruby-version`, Dockerfile, CI* | *Schedule Ruby upgrade before Rails 8.2* |
+        | `Runtime` / `System Dep` / `Workaround` | e.g., *Upstream SQLite concurrency fix* | *`config/initializers/sqlite_patch.rb`* | *Delete monkey-patch once upgraded* |
+
+  - type: textarea
+    id: guides-to-assess
     attributes:
-      label: "Follow-up Actions"
+      label: "📖 Official Rails Guides Updated (Needs App Assessment)"
+      description: |
+        List each official Rails Guide updated in this edition. **During peer review, the reviewer creates a separate assessment issue for each listed guide using the [Rails Guide Audit template](../../issues/new?template=rails-guide-audit.yml)** and links it below.
+      placeholder: |
+        - [ ] Securing Rails Applications — Assessment: #<issue_number>
+        - [ ] Configuring Rails Applications — Assessment: #<issue_number>
+
+  - type: dropdown
+    id: review-status
+    attributes:
+      label: "🚦 Peer Review Status"
+      description: "Author sets to 'Pending Peer Review'. Peer reviewer updates status as they review and open issues."
       options:
-        - label: "Created issues/PRs for immediate security patches or quick wins"
-        - label: "Added Edge notes/TODOs to our Rails Upgrade tracking doc"
-        - label: "Shared updated Rails Guides with the team"
-        - label: "No action needed for this edition"
+        - "Pending Peer Review"
+        - "Review in Progress"
+        - "Completed — Issues Created"
+        - "Completed — No Action Needed"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### ℹ️ Category Definitions (Implementable Now)
+        * **`Security`:** CVE patches and official Rails security releases.
+        * **`Bugfix`:** Backported patch releases fixing framework bugs without breaking changes.
+        * **`Config`:** New or updated initializer settings, `storage.yml` defaults, or environment flags.
+        * **`Pattern`:** Idiomatic Rails conventions, performance tricks, or query improvements we can adopt directly in our code.
+        * **`Other`:** Everything not mentioned above.
