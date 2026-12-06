@@ -25,21 +25,23 @@ jobs:
       - name: Run Copilot Peer Review (Structured Per-Item Output)
         id: copilot
         env:
-          COPILOT_GITHUB_TOKEN: \${{ secrets.COPILOT_GITHUB_TOKEN }}
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          DISCUSSION_NUMBER: \${{ github.event.discussion.number }}
-          DISCUSSION_TITLE: \${{ github.event.discussion.title }}
-          DISCUSSION_URL: \${{ github.event.discussion.html_url }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCUSSION_NUMBER: ${{ github.event.discussion.number }}
+          DISCUSSION_TITLE: ${{ github.event.discussion.title }}
+          DISCUSSION_URL: ${{ github.event.discussion.html_url }}
         run: |
-          INSTRUCTIONS=\$(cat .github/prompts/rails-weekly-peer-review.md)
+          INSTRUCTIONS=$(cat .github/prompts/rails-weekly-peer-review.md)
 
-          PROMPT="\$INSTRUCTIONS
+          PROMPT="$INSTRUCTIONS
 
           ---
           ## Discussion to Review
-          - **Number:** #\$DISCUSSION_NUMBER
-          - **Title:** \$DISCUSSION_TITLE
-          - **URL:** \$DISCUSSION_URL
+          - **Number:** #$DISCUSSION_NUMBER
+          - **Title:** $DISCUSSION_TITLE
+          - **URL:** $DISCUSSION_URL
+
+          Fetch the full discussion body using \`gh api graphql\` for discussion #\$DISCUSSION_NUMBER in this repository, then perform the peer review."
 
           copilot -p "\$PROMPT" --silent > raw_output.txt
 
@@ -50,7 +52,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCUSSION_ID: ${{ github.event.discussion.node_id }}
-          CURRENT_BODY: ${{ github.event.discussion.body }}
         run: |
           # 1. Loop through each item in the JSON array and post a separate comment
           jq -c '.[]' review_items.json | while read -r entry; do
@@ -67,7 +68,14 @@ jobs:
             sleep 1
           done
 
-          # 2. Update the status dropdown in the discussion body to "Pending Final Review"
+          # 2. Fetch the latest discussion body and update status to "Pending Final Review"
+          CURRENT_BODY=$(gh api graphql -f query='
+            query($id: ID!) {
+              node(id: $id) {
+                ... on Discussion { body }
+              }
+            }' -f id="$DISCUSSION_ID" --jq '.data.node.body')
+
           UPDATED_BODY="${CURRENT_BODY/Pending Peer Review/Pending Final Review}"
 
           gh api graphql -f query='
