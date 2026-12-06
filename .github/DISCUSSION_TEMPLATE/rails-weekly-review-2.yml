@@ -40,7 +40,7 @@ body:
     validations:
       required: true
 
-- type: textarea
+  - type: textarea
     id: edge-future-version
     attributes:
       label: "⏳ Edge / Future Rails Version Only (Not Yet Implementable)"
