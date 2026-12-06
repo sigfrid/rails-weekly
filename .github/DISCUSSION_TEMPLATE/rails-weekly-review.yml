@@ -5,7 +5,7 @@ body:
       value: |
         ### 🔄 Review Process & Separation of Duties
         1. **Author (Discussion Creator):** Reviews the latest issue of [This Week in Rails](https://world.hey.com/this.week.in.rails) and fills out the gap analysis below. If any official Rails Guides were updated, the author creates a separate assessment discussion for each guide using the **[Rails Guide Audit template](../../discussions/new?category=rails-guide-audit)**, links them below, and sets the status to **`Pending Peer Review`**. *(Authors do not open GitHub issues; leave the `Issue` column blank or `TBD`.)*
-        2. **Peer Reviewer:** Verifies the gap analysis (including any linked Rails Guide audit discussions), opens all required implementation issues, adds the issue links in the `Issue` column of each table, and updates the status to **`Completed`**.
+        2. **Peer Reviewer:** Verifies the gap analysis (including any linked Rails Guide audit discussions), opens all required implementation issues, adds the issue links (or `Won't Implement` with a brief reason) in the `Issue` column of the actionable tables, and updates the status to **`Completed`**.
 
   - type: input
     id: edition-link
