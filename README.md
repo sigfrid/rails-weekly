@@ -2,7 +2,7 @@
 
 ## Rails Weekly & Official Guide Review Process
 
-We run a structured, three-stage review process to evaluate every edition of [**This Week in Rails**](https://hey.com) and any updated **Official Rails Guides** against our application codebase.
+We run a structured, three-stage review process to evaluate every edition of [**This Week in Rails**](https://world.hey.com/this.week.in.rails) and any updated **Official Rails Guides** against our application codebase.
 
 ### Roles & Separation of Duties
 
