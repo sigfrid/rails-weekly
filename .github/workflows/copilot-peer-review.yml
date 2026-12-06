@@ -46,12 +46,11 @@ jobs:
           # Strip accidental markdown code fences if present and validate JSON
           sed -e 's/^```json//' -e 's/^```//' -e 's/```$//' raw_output.txt | jq '.' > review_items.json
 
-      - name: Post Individual Comments & Update Status
+      - name: Post Individual Review Comments
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCUSSION_ID: ${{ github.event.discussion.node_id }}
         run: |
-          # 1. Loop through each item in the JSON array and post a separate comment
           jq -c '.[]' review_items.json | while read -r entry; do
             COMMENT_BODY=$(echo "$entry" | jq -r '.comment_markdown')
 
@@ -66,7 +65,11 @@ jobs:
             sleep 1
           done
 
-          # 2. Fetch the latest discussion body and update status to "Pending Final Review"
+      - name: Update Discussion Status to Pending Final Review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCUSSION_ID: ${{ github.event.discussion.node_id }}
+        run: |
           CURRENT_BODY=$(gh api graphql -f query='
             query($id: ID!) {
               node(id: $id) {
