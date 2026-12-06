@@ -1,9 +1,6 @@
-# Rails Weekly Review
-Templates for assessing the app against Rails Weekly
+# 🛤️ Rails Weekly Review
 
-
-
-## 🛤️ Rails Weekly & Official Guide Review Process
+## Rails Weekly & Official Guide Review Process
 
 We run a structured, three-stage review process to evaluate every edition of [**This Week in Rails**](https://hey.com) and any updated **Official Rails Guides** against our application codebase.
 
